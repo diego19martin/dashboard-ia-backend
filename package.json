@@ -1,0 +1,26 @@
+{
+  "name": "dashboard-automatizacion-backend",
+  "version": "1.0.0",
+  "description": "Backend API para Dashboard de Adopción IA - Hipódromo Argentino de Palermo",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "papaparse": "^5.4.1",
+    "pdfkit": "^0.18.0",
+    "puppeteer": "^24.40.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
