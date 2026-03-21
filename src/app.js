@@ -6,8 +6,9 @@ const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 
+const frontendUrl = (process.env.FRONTEND_URL || '').replace(/\/+$/, '');
 app.use(cors({
-  origin: process.env.FRONTEND_URL || '*',
+  origin: frontendUrl || '*',
 }));
 app.use(morgan('dev'));
 app.use(express.json());
