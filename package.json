@@ -5,7 +5,8 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "heroku-postbuild": "npx puppeteer browsers install chrome"
   },
   "dependencies": {
     "axios": "^1.7.0",
