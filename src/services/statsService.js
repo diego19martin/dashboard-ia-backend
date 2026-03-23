@@ -28,24 +28,10 @@ function calculateStats(proyectos) {
     0
   );
 
-  const fteEquivalente = parseFloat((horasAhorradas / 160).toFixed(1));
-
   const totalPersonasImpactadas = enProduccion.reduce(
     (sum, p) => sum + (p.personas_impactadas || 0),
     0
   );
-
-  const conErrores = enProduccion.filter((p) => p.errores_antes > 0);
-  const erroresReducidos =
-    conErrores.length > 0
-      ? Math.round(
-          conErrores.reduce(
-            (sum, p) =>
-              sum + ((p.errores_antes - p.errores_despues) / p.errores_antes) * 100,
-            0
-          ) / conErrores.length
-        )
-      : 0;
 
   const distribucionEstados = ESTADOS.map((estado) => ({
     estado,
@@ -133,9 +119,7 @@ function calculateStats(proyectos) {
     areasAlcanzadas,
     totalAreasOrg: TODAS_LAS_AREAS.length,
     horasAhorradas,
-    fteEquivalente,
     totalPersonasImpactadas,
-    erroresReducidos,
     distribucionEstados,
     horasPorArea,
     distribucionTipoIA,

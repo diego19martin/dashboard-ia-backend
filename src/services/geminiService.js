@@ -11,7 +11,7 @@ function buildPrompt(proyectos, stats) {
   const porcentaje = Math.round((areasProduccion.length / 15) * 100);
 
   const detalleProduccion = enProduccion.map((p) =>
-    `- ${p.proceso} (${p.area}): de ${p.horas_antes}hs a ${p.horas_despues}hs/mes, errores de ${p.errores_antes} a ${p.errores_despues}. ${p.antes_resumen} → ${p.despues_resumen}`
+    `- ${p.proceso} (${p.area}): de ${p.horas_antes}hs a ${p.horas_despues}hs/mes. ${p.antes_resumen} → ${p.despues_resumen}`
   ).join('\n');
 
   const detalleDesarrollo = enDesarrollo.map((p) =>
@@ -28,8 +28,6 @@ MÉTRICAS:
 - En producción: ${stats.procesosEnProduccion} | En desarrollo: ${stats.porEstado['En desarrollo'] || 0} | En evaluación: ${stats.porEstado['En evaluación'] || 0} | Pipeline: ${stats.porEstado['Pipeline'] || 0}
 - Áreas con IA en producción: ${areasProduccion.length}/15 (${porcentaje}%)
 - Horas liberadas/mes: ${stats.horasAhorradas}
-- Recursos equivalentes liberados: ${stats.fteEquivalente} FTE
-- Reducción de errores promedio: ${stats.erroresReducidos}%
 - Impacto potencial pipeline: ${stats.pipeline.impactoPotencialHoras} hs/mes
 
 PROYECTOS EN PRODUCCIÓN:
@@ -46,10 +44,10 @@ REGLAS ESTRICTAS DE REDACCIÓN:
 4. Usar el siguiente formato exacto con estas secciones:
 
 **📊 ESTADO ACTUAL**
-Un párrafo de 3 oraciones máximo. Cuántos proyectos tiene el portfolio, cuántos en producción, cuántas áreas alcanzadas, horas totales liberadas y recursos equivalentes. Solo números, sin adornos.
+Un párrafo de 3 oraciones máximo. Cuántos proyectos tiene el portfolio, cuántos en producción, cuántas áreas alcanzadas, horas totales liberadas. Solo números, sin adornos.
 
 **🏆 CASOS DE ÉXITO**
-Un párrafo por cada proyecto en producción (máximo 2 oraciones por proyecto). Formato: "{Proceso} en {Área}: se pasó de {X}hs a {Y}hs/mes ({Z}% reducción), errores de {A} a {B}/mes." No agregar contexto extra ni repetir el antes/después con otras palabras.
+Un párrafo por cada proyecto en producción (máximo 2 oraciones por proyecto). Formato: "{Proceso} en {Área}: se pasó de {X}hs a {Y}hs/mes ({Z}% reducción)." No agregar contexto extra ni repetir el antes/después con otras palabras.
 
 **🔧 EN DESARROLLO**
 Un párrafo corto (2-3 oraciones). Qué se está construyendo y cuánto impacto va a generar. Solo datos.
@@ -61,7 +59,7 @@ Un párrafo corto (2-3 oraciones). Cuántas oportunidades hay, impacto potencial
 2 oraciones. De 15 áreas, cuántas tienen IA en producción, cuántas en proceso, cuántas son oportunidad.
 
 **✅ CONCLUSIÓN**
-2 oraciones. Mensaje clave: la automatización genera impacto medible en horas y errores. El pipeline asegura escalamiento.
+2 oraciones. Mensaje clave: la automatización genera impacto medible en horas liberadas. El pipeline asegura escalamiento.
 
 5. Tono: directo, ejecutivo, basado en números. Como un CFO escribiendo para el board.
 6. Las negritas (**texto**) solo para números y métricas clave, no para nombres de proyectos ni áreas.

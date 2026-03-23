@@ -152,8 +152,6 @@ function drawKPIGrid(doc, metricas) {
   const kpis = [
     { value: String(metricas.procesosEnProduccion || 0), label: 'PROYECTOS EN PRODUCCIÓN', color: '#16a34a' },
     { value: String(metricas.horasAhorradas || 0), label: 'HORAS LIBERADAS/MES', color: BRAND },
-    { value: String(metricas.fteEquivalente || 0), label: 'RECURSOS LIBERADOS (FTE)', color: '#0d9488' },
-    { value: `${metricas.erroresReducidos || 0}%`, label: 'REDUCCIÓN DE ERRORES', color: '#d97706' },
     { value: `${metricas.areasAlcanzadas || 0}/15`, label: 'ÁREAS ALCANZADAS', color: '#2563eb' },
   ];
 
@@ -178,7 +176,7 @@ function drawKPIGrid(doc, metricas) {
     doc.text(kpis[i].label, x, y + 36, { width: cardW, align: 'center' });
   }
 
-  doc.y = y0 + 2 * (cardH + 10) + 10;
+  doc.y = y0 + 1 * (cardH + 10) + 10;
 }
 
 // ─── Section Header ─────────────────────────────────────────
@@ -254,7 +252,6 @@ function drawCasoExito(doc, p) {
 
   const mY = y + 46;
   const reduccionH = p.horas_antes > 0 ? Math.round(((p.horas_antes - p.horas_despues) / p.horas_antes) * 100) : 0;
-  const reduccionE = p.errores_antes > 0 ? Math.round(((p.errores_antes - p.errores_despues) / p.errores_antes) * 100) : 0;
 
   // Horas
   doc.fontSize(7).font('Helvetica').fillColor('#64748b');
@@ -265,16 +262,6 @@ function drawCasoExito(doc, p) {
   doc.roundedRect(x + 88, mY + 9, 36, 14, 7).fill('#dcfce7');
   doc.fontSize(7).font('Helvetica-Bold').fillColor('#166534');
   doc.text(`-${reduccionH}%`, x + 88, mY + 12, { width: 36, align: 'center' });
-
-  // Errores
-  doc.fontSize(7).font('Helvetica').fillColor('#64748b');
-  doc.text('ERRORES/MES', x + 145, mY);
-  doc.fontSize(10).font('Helvetica-Bold').fillColor('#0f172a');
-  doc.text(`${p.errores_antes} > ${p.errores_despues}`, x + 145, mY + 10);
-
-  doc.roundedRect(x + 225, mY + 9, 36, 14, 7).fill('#dbeafe');
-  doc.fontSize(7).font('Helvetica-Bold').fillColor('#1e40af');
-  doc.text(`-${reduccionE}%`, x + 225, mY + 12, { width: 36, align: 'center' });
 
   doc.y = y + cardH + 8;
 }

@@ -21,8 +21,6 @@ function buildResumenPayload(data, stats) {
       horasAhorradas: stats.horasAhorradas,
       areasAlcanzadas: stats.areasAlcanzadas,
       totalAreasOrg: stats.totalAreasOrg,
-      fteEquivalente: stats.fteEquivalente,
-      erroresReducidos: stats.erroresReducidos,
       totalPersonasImpactadas: stats.totalPersonasImpactadas,
       areasSinProyectos: stats.areasSinProyectos,
       pipelineHoras: stats.pipeline.impactoPotencialHoras,
@@ -33,8 +31,6 @@ function buildResumenPayload(data, stats) {
       tipo_ia: p.tipo_ia,
       horas_antes: p.horas_antes,
       horas_despues: p.horas_despues,
-      errores_antes: p.errores_antes,
-      errores_despues: p.errores_despues,
     })),
     proyectosDesarrollo: enDesarrollo.map((p) => ({
       proceso: p.proceso,
