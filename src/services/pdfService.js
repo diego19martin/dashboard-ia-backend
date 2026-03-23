@@ -117,7 +117,6 @@ function drawCover(doc, metricas) {
     { value: String(metricas.procesosEnProduccion || 0), label: 'EN PRODUCCIÓN', color: '#4ade80' },
     { value: String(metricas.horasAhorradas || 0), label: 'HORAS LIBERADAS/MES', color: '#60a5fa' },
     { value: `${metricas.areasAlcanzadas || 0}/15`, label: 'ÁREAS ALCANZADAS', color: '#38bdf8' },
-    { value: `${metricas.roiPromedio || 0}%`, label: 'ROI PROMEDIO', color: '#c084fc' },
   ];
 
   const cardW = 110;
@@ -155,7 +154,6 @@ function drawKPIGrid(doc, metricas) {
     { value: String(metricas.horasAhorradas || 0), label: 'HORAS LIBERADAS/MES', color: BRAND },
     { value: String(metricas.fteEquivalente || 0), label: 'RECURSOS LIBERADOS (FTE)', color: '#0d9488' },
     { value: `${metricas.erroresReducidos || 0}%`, label: 'REDUCCIÓN DE ERRORES', color: '#d97706' },
-    { value: `${metricas.roiPromedio || 0}%`, label: 'ROI PROMEDIO', color: '#9333ea' },
     { value: `${metricas.areasAlcanzadas || 0}/15`, label: 'ÁREAS ALCANZADAS', color: '#2563eb' },
   ];
 
@@ -278,18 +276,12 @@ function drawCasoExito(doc, p) {
   doc.fontSize(7).font('Helvetica-Bold').fillColor('#1e40af');
   doc.text(`-${reduccionE}%`, x + 225, mY + 12, { width: 36, align: 'center' });
 
-  // ROI
-  doc.fontSize(7).font('Helvetica').fillColor('#64748b');
-  doc.text('ROI', x + 310, mY);
-  doc.fontSize(13).font('Helvetica-Bold').fillColor('#9333ea');
-  doc.text(`${p.roi_estimado}%`, x + 310, mY + 8);
-
   doc.y = y + cardH + 8;
 }
 
 // ─── Proyecto Row ───────────────────────────────────────────
 
-function drawProyectoRow(doc, p, showROI) {
+function drawProyectoRow(doc, p) {
   ensureSpace(doc, 26);
   const y = doc.y;
   const x = MG.left;
@@ -305,11 +297,6 @@ function drawProyectoRow(doc, p, showROI) {
 
   doc.fontSize(8).font('Helvetica-Bold').fillColor(BRAND);
   doc.text(`${p.ahorroPotencial || (p.horas_antes - p.horas_despues)} hs/mes`, x + CW * 0.72, y + 6);
-
-  if (showROI && p.roi_estimado) {
-    doc.fontSize(8).font('Helvetica-Bold').fillColor('#9333ea');
-    doc.text(`${p.roi_estimado}% ROI`, x + CW * 0.88, y + 6);
-  }
 
   doc.y = y + 26;
 }
@@ -434,7 +421,7 @@ async function generarPDF(resumen, metricas, proyectosProduccion, proyectosDesar
 
       drawSectionHeader(doc, 'En Desarrollo');
       for (const p of proyectosDesarrollo || []) {
-        drawProyectoRow(doc, p, true);
+        drawProyectoRow(doc, p);
       }
       const devSec = Object.entries(sections).find(([k]) => k.includes('DESARROLLO'));
       if (devSec) {
@@ -445,7 +432,7 @@ async function generarPDF(resumen, metricas, proyectosProduccion, proyectosDesar
 
       drawSectionHeader(doc, 'Pipeline');
       for (const p of proyectosPipeline || []) {
-        drawProyectoRow(doc, p, false);
+        drawProyectoRow(doc, p);
       }
       const pipeSec = Object.entries(sections).find(([k]) => k.includes('PIPELINE'));
       if (pipeSec) {

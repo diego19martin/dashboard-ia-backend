@@ -47,14 +47,6 @@ function calculateStats(proyectos) {
         )
       : 0;
 
-  const conROI = enProduccion.filter((p) => p.roi_estimado > 0);
-  const roiPromedio =
-    conROI.length > 0
-      ? Math.round(
-          conROI.reduce((sum, p) => sum + p.roi_estimado, 0) / conROI.length
-        )
-      : 0;
-
   const distribucionEstados = ESTADOS.map((estado) => ({
     estado,
     count: porEstado[estado] || 0,
@@ -134,15 +126,6 @@ function calculateStats(proyectos) {
     (sum, p) => sum + (p.horas_antes - p.horas_despues),
     0
   );
-  const pipelineConROI = noProduccion.filter((p) => p.roi_estimado > 0);
-  const roiPipeline =
-    pipelineConROI.length > 0
-      ? Math.round(
-          pipelineConROI.reduce((sum, p) => sum + p.roi_estimado, 0) /
-            pipelineConROI.length
-        )
-      : 0;
-
   return {
     totalProyectos: total,
     porEstado,
@@ -153,7 +136,6 @@ function calculateStats(proyectos) {
     fteEquivalente,
     totalPersonasImpactadas,
     erroresReducidos,
-    roiPromedio,
     distribucionEstados,
     horasPorArea,
     distribucionTipoIA,
@@ -163,7 +145,6 @@ function calculateStats(proyectos) {
     areasSinProyectos,
     pipeline: {
       impactoPotencialHoras,
-      roiPromedio: roiPipeline,
     },
   };
 }

@@ -11,11 +11,11 @@ function buildPrompt(proyectos, stats) {
   const porcentaje = Math.round((areasProduccion.length / 15) * 100);
 
   const detalleProduccion = enProduccion.map((p) =>
-    `- ${p.proceso} (${p.area}): de ${p.horas_antes}hs a ${p.horas_despues}hs/mes, errores de ${p.errores_antes} a ${p.errores_despues}, ROI ${p.roi_estimado}%. ${p.antes_resumen} → ${p.despues_resumen}`
+    `- ${p.proceso} (${p.area}): de ${p.horas_antes}hs a ${p.horas_despues}hs/mes, errores de ${p.errores_antes} a ${p.errores_despues}. ${p.antes_resumen} → ${p.despues_resumen}`
   ).join('\n');
 
   const detalleDesarrollo = enDesarrollo.map((p) =>
-    `- ${p.proceso} (${p.area}): ahorro potencial ${p.horas_antes - p.horas_despues}hs/mes, ROI estimado ${p.roi_estimado}%`
+    `- ${p.proceso} (${p.area}): ahorro potencial ${p.horas_antes - p.horas_despues}hs/mes`
   ).join('\n');
 
   return `Generá un informe ejecutivo CONCISO y BASADO EN DATOS para el directorio del Hipódromo Argentino de Palermo. El informe debe ser directo, con números concretos, sin repetir información.
@@ -30,8 +30,7 @@ MÉTRICAS:
 - Horas liberadas/mes: ${stats.horasAhorradas}
 - Recursos equivalentes liberados: ${stats.fteEquivalente} FTE
 - Reducción de errores promedio: ${stats.erroresReducidos}%
-- ROI promedio producción: ${stats.roiPromedio}%
-- Impacto potencial pipeline: ${stats.pipeline.impactoPotencialHoras} hs/mes | ROI pipeline: ${stats.pipeline.roiPromedio}%
+- Impacto potencial pipeline: ${stats.pipeline.impactoPotencialHoras} hs/mes
 
 PROYECTOS EN PRODUCCIÓN:
 ${detalleProduccion}
@@ -50,7 +49,7 @@ REGLAS ESTRICTAS DE REDACCIÓN:
 Un párrafo de 3 oraciones máximo. Cuántos proyectos tiene el portfolio, cuántos en producción, cuántas áreas alcanzadas, horas totales liberadas y recursos equivalentes. Solo números, sin adornos.
 
 **🏆 CASOS DE ÉXITO**
-Un párrafo por cada proyecto en producción (máximo 2 oraciones por proyecto). Formato: "{Proceso} en {Área}: se pasó de {X}hs a {Y}hs/mes ({Z}% reducción), errores de {A} a {B}/mes. ROI: {R}%." No agregar contexto extra ni repetir el antes/después con otras palabras.
+Un párrafo por cada proyecto en producción (máximo 2 oraciones por proyecto). Formato: "{Proceso} en {Área}: se pasó de {X}hs a {Y}hs/mes ({Z}% reducción), errores de {A} a {B}/mes." No agregar contexto extra ni repetir el antes/después con otras palabras.
 
 **🔧 EN DESARROLLO**
 Un párrafo corto (2-3 oraciones). Qué se está construyendo y cuánto impacto va a generar. Solo datos.
@@ -62,7 +61,7 @@ Un párrafo corto (2-3 oraciones). Cuántas oportunidades hay, impacto potencial
 2 oraciones. De 15 áreas, cuántas tienen IA en producción, cuántas en proceso, cuántas son oportunidad.
 
 **✅ CONCLUSIÓN**
-2 oraciones. Mensaje clave: la inversión genera retorno medible. El pipeline asegura escalamiento.
+2 oraciones. Mensaje clave: la automatización genera impacto medible en horas y errores. El pipeline asegura escalamiento.
 
 5. Tono: directo, ejecutivo, basado en números. Como un CFO escribiendo para el board.
 6. Las negritas (**texto**) solo para números y métricas clave, no para nombres de proyectos ni áreas.
